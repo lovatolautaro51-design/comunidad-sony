@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comunidad SONY</title>
+<meta name="claude:search" content="Página de Comunidad SONY, un servidor de Discord para jugar en PS3, PS4 y Xbox 360. Tiene invitación, juegos por consola, comandos del bot Leonardo y reglas.">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2fb;--card:#fff;--txt:#0d1633;--mut:#4a5578;--line:#cbd5ee;--blue:#1d46c9;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#070b1c;--card:#0f1630;--txt:#eef2ff;--mut:#a3aed0;--line:#253056;--blue:#7ea2ff;--on:#070b1c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#070b1c;--card:#0f1630;--txt:#eef2ff;--mut:#a3aed0;--line:#253056;--blue:#7ea2ff;--on:#070b1c;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 'Exo 2',system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:28px 18px}
+h1{font-size:clamp(2.6rem,13vw,5rem);line-height:.95;font-style:italic;margin:0 0 14px}
+h2{margin:44px 0 14px;font-size:1.4rem}
+p{color:var(--mut);margin:0 0 16px}
+.btn{display:inline-block;background:var(--blue);color:var(--on);padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none}
+.tabs{overflow-x:auto;display:flex;gap:6px;border-bottom:2px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-3px;color:var(--mut);font:600 1rem 'Exo 2',system-ui,sans-serif;padding:10px;cursor:pointer}
+.tabs button[aria-pressed=true]{color:var(--txt);border-color:var(--blue)}
+ul,ol{padding:0;margin:0}
+#juegos ul{list-style:none}
+#juegos h3{margin:18px 0 0}
+li{padding:10px 0;border-bottom:1px solid var(--line)}
+ol{padding-left:22px}
+code{color:var(--blue);font-weight:600}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+#mb{position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:3;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--txt);font-size:22px}
+nav{position:fixed;inset:0 auto 0 0;width:min(270px,82vw);background:var(--card);border-right:1px solid var(--line);padding:calc(66px + env(safe-area-inset-top,0px)) 12px 12px;overflow:auto;z-index:2}
+nav[hidden]{display:none}
+nav a{display:block;padding:12px;color:var(--txt);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
+nav a[aria-current]{color:var(--blue)}
+main{padding-top:72px!important}
+section h2{margin-top:0}
+footer{margin-top:40px;color:var(--mut);font-size:.8rem}
+</style>
+</head>
+<body>
+<button id="mb" aria-label="Menú" aria-expanded="false">☰</button>
+<nav hidden><a href="#inicio">Inicio</a><a href="#juegos">Juegos</a><a href="#hen">PS3 con HEN</a><a href="#jailbreak">PS4 liberada</a><a href="#xbox">Xbox 360 liberada</a><a href="#tutoriales">Tutoriales en video</a><a href="#cuidados">Cuidado de la consola</a><a href="#planes">Planes para jugar</a><a href="#partida">Armar partida</a><a href="#comandos">Comandos</a><a href="#server">El server</a><a href="#reglas">Reglas</a></nav>
+<main>
+<section id="v-inicio" hidden>
+<h1>Comunidad SONY</h1>
+<p>Nuestro servidor de Discord para armar partida en PS3, PS4 y Xbox 360, charlar por texto y por voz.</p>
+<a class="btn" href="https://discord.gg/zg3ccYNuu" target="_blank" rel="noopener">Unirme al Discord</a> <a href="#comandos" style="color:var(--blue);font-weight:600;margin-left:12px">Ver comandos</a>
+<h2 style="margin-top:36px">Preguntale a Leonardo</h2>
+<p>Leonardo responde con IA y puede equivocarse. No escribas datos personales.</p>
+<div id="log" aria-live="polite" style="white-space:pre-wrap"></div>
+<form id="f" style="display:flex;gap:8px;margin-top:12px">
+<input id="q" required maxlength="800" aria-label="Tu pregunta" placeholder="Escribí tu pregunta" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit">
+<button class="btn" style="border:0;font:inherit">Enviar</button>
+</form>
+<h2 style="margin-top:36px">De qué se trata</h2>
+<p>Somos una comunidad de gamers de PlayStation y Xbox 360. Acá encontrás con quién jugar, compartís tu PSN o gamertag, preguntás dudas sobre juegos y consolas (originales o liberadas) y charlás un rato. Leo, nuestro bot, ayuda a armar partidas y a moderar.</p>
+<p>No importa si recién empezás: preguntá con confianza.</p>
+</section>
+<section id="v-juegos" hidden>
+<h2>A qué jugamos</h2>
+<div class="tabs"></div>
+<div id="juegos"></div>
+</section>
+<section id="v-hen" hidden>
+<h2>PS3 con HEN</h2>
+<h3>Para jugar en la liberada, con tu copia</h3>
+<p>GTA V, Red Dead Redemption, The Last of Us, God of War III, Uncharted 3, Call of Duty: Black Ops 2, PES 13, PES 18, FIFA 13, Minecraft, GTA IV, Uncharted 2, Gran Turismo 6, Mortal Kombat, Tekken Tag Tournament 2, Skate 3 y Dragon Ball Z: Budokai Tenkaichi.</p>
+<h3>Juegos homebrew y gratuitos</h3>
+<ul style="list-style:none"><li>Cave Story, con el núcleo NXEngine de RetroArch.</li><li>Freedoom, con el núcleo PrBoom de RetroArch.</li><li>Beneath a Steel Sky, con ScummVM.</li><li>OpenBOR: juegos de pelea hechos por fans (usá los de contenido propio).</li></ul>
+<h3>Programas</h3>
+<p>Para consolas propias con HEN. Acá hablamos de homebrew y copias de seguridad de tus propios discos. No se comparten ni se piden juegos pirateados.</p>
+<ul style="list-style:none"><li>multiMAN: administrador de archivos y copias propias.</li><li>webMAN MOD: funciones extra y control de temperatura.</li><li>Apollo Save Tool: copias y manejo de partidas guardadas.</li></ul>
+<p style="margin-top:16px">Ojo: modificar la consola puede causar fallas o baneo. No entres online ni uses trucos contra otros.</p>
+</section>
+<section id="v-jailbreak" hidden>
+<h2>PS4 liberada (jailbreak)</h2>
+<h3>Para jugar en la liberada, con tu copia</h3>
+<p>GTA V, Red Dead Redemption 2, God of War, The Last of Us Part II, Mortal Kombat 11, Bloodborne, Crash Team Racing, Uncharted 4, Marvel’s Spider-Man, Ghost of Tsushima, Gran Turismo Sport, Tekken 7 y Dragon Ball FighterZ. Que un juego ande depende de la versión de tu consola.</p>
+<p>Para consolas propias con jailbreak. Acá hablamos de homebrew y copias de seguridad de tus propios discos. No se comparten ni se piden juegos pirateados.</p>
+<ul style="list-style:none"><li>GoldHEN: el menú homebrew más usado.</li><li>Apollo Save Tool: manejo de partidas guardadas.</li><li>RetroArch: emulador de consolas clásicas.</li></ul>
+<p style="margin-top:16px">Ojo: modificar la consola puede causar fallas o baneo. No entres online ni uses trucos contra otros.</p>
+</section>
+<section id="v-xbox" hidden>
+<h2>Xbox 360 liberada (RGH o JTAG)</h2>
+<h3>Para jugar en la liberada, con tu copia</h3>
+<p>GTA V, Red Dead Redemption, Halo 3, Gears of War 3, Forza Horizon, Call of Duty: Black Ops 2, PES 13, PES 18, FIFA 13, GTA IV, Halo: Reach, Forza Motorsport 4, Left 4 Dead 2, Mortal Kombat, Skate 3 y Castle Crashers.</p>
+<p>Para consolas propias modificadas. Hablamos de homebrew y de tus propios discos; no se comparten juegos pirateados.</p>
+<ul style="list-style:none"><li>Aurora: menú para ordenar tu biblioteca.</li><li>XeXMenu: administrador de archivos.</li><li>DashLaunch: ajustes de arranque.</li></ul>
+<p style="margin-top:16px">Ojo: la modificación puede dañar la consola. No la conectes a Xbox Live.</p>
+</section>
+<section id="v-tutoriales" hidden>
+<h2>Tutoriales en video</h2>
+<p>Son videos de terceros en YouTube. Revisá tu versión de sistema antes de empezar (datos de diciembre de 2026).</p>
+<ul style="list-style:none"><li><a href="https://www.youtube.com/watch?v=EhNaMl1OsN0" target="_blank" rel="noopener">PS3: HEN en 4.93</a></li><li><a href="https://www.youtube.com/watch?v=TzLME0NaYfI" target="_blank" rel="noopener">PS4: GoldHEN en 14.02 (en inglés)</a>. La 14.05 no tiene jailbreak público: no actualices.</li><li><a href="https://www.youtube.com/watch?v=3Ay0V2edQJU" target="_blank" rel="noopener">Xbox 360: Bad Update en 17559, sin soldar (en inglés)</a></li></ul>
+<p style="margin-top:16px">Podés perder datos o dañar la consola, y si entrás online te pueden banear. No pongas tu cuenta ni claves en páginas que te pidan los videos.</p>
+</section>
+<section id="v-cuidados" hidden>
+<h2>Cuidado de la consola</h2>
+<ul style="list-style:none"><li>Dejale aire: nada de muebles cerrados.</li><li>Sacá el polvo de las rejillas seguido.</li><li>Si hace mucho ruido o se apaga, llevala a limpiar y cambiar la pasta térmica.</li><li>Hacé copia de tus partidas guardadas.</li></ul>
+</section>
+<section id="v-planes" hidden>
+<h2>Planes para jugar</h2>
+<ul style="list-style:none"><li>Torneo de PES o FIFA, todos contra todos.</li><li>Noche cooperativa: Minecraft o Left 4 Dead 2.</li><li>Carreras en GTA V.</li><li>Duelos de Mortal Kombat, gana quien llegue a 5.</li></ul>
+</section>
+<section id="v-partida" hidden>
+<h2>Cómo armar partida</h2>
+<ul style="list-style:none">
+<li>Para poner tu PSN usá <code>/psn add</code>.</li><li>Para tu gamertag, <code>.xbox TuGamertag</code>.</li>
+<li><code>.buscojugar GTA V | PS3 | carreras</code> para avisar que buscás gente.</li>
+<li>Respondé «yo juego» a un aviso para sumarte.</li>
+<li><code>.juegoalazar</code> si no saben a qué jugar.</li>
+</ul>
+</section>
+<section id="v-server" hidden>
+<h2>Qué hay en el server</h2>
+<ul style="list-style:none">
+<li>Chat de texto y canales de voz para jugar acompañado.</li>
+<li>Niveles por participar: miralos con <code>.nivel</code>.</li>
+<li>Trivia y ahorcado: <code>.trivia</code>, <code>.ahorcado</code>.</li>
+<li>Economía virtual: <code>.diaria</code>, <code>.trabajar</code>, <code>.tienda</code>.</li>
+<li>Ayuda con juegos: preguntale a Leo en el chat.</li>
+</ul>
+</section>
+<section id="v-comandos" hidden>
+<h2>Top comandos</h2>
+<h3>Para jugar</h3>
+<ul style="list-style:none"><li><code>.buscojugar GTA V | PS3 | carreras</code> · avisá que buscás gente</li><li><code>.juegoalazar</code> · elige un juego por ustedes</li><li><code>/psn add</code> · guardá tu PSN</li><li><code>.xbox TuGamertag</code> · guardá tu gamertag</li></ul>
+<h3>Diversión</h3>
+<ul style="list-style:none"><li><code>.trivia</code> · preguntas y respuestas</li><li><code>.ahorcado</code> · adiviná la palabra</li></ul>
+<h3>Economía y niveles</h3>
+<ul style="list-style:none"><li><code>.diaria</code> · premio diario</li><li><code>.trabajar</code> · ganá monedas</li><li><code>.tienda</code> · mirá qué comprar</li><li><code>.nivel</code> · tu nivel en el server</li></ul>
+</section>
+<section id="v-reglas" hidden>
+<h2>Reglas</h2>
+<ol>
+<li>Respeto: sin insultos pesados, amenazas ni discriminación.</li>
+<li>Cargadas con onda. Si te piden que pares, pará.</li>
+<li>Sin spam ni menciones masivas.</li>
+<li>Cada tema en su canal.</li>
+<li>Nada de +18, gore, estafas ni archivos peligrosos.</li>
+<li>No publiques datos de otros.</li>
+<li>Sin trampas ni venta de cuentas.</li>
+<li>Publicidad solo con permiso del staff.</li>
+</ol>
+</section>
+<footer>Comunidad de jugadores, sin relación oficial con Sony ni Microsoft.</footer>
+</main>
+<script>
+const J={
+"PS3":{"Fútbol":["FIFA 13","PES 13","PES 18"],"Disparos":["Call of Duty: Black Ops 2"],"Acción y aventura":["Grand Theft Auto V","Red Dead Redemption","The Last of Us","Uncharted 3","God of War III"],"Más":["Minecraft","Mortal Kombat"]},
+"PS4":{"Fútbol":["eFootball 2027","EA Sports FC 27"],"Lo más nuevo (2026)":["Sulfur","Colorbound","The Jackbox Party Pack 12","Sesame Street: Friends and Fun","Steins;Gate Re:Boot","Gennady","Ratatan","Bluey’s Happy Snaps","Wish Upon A Llama","Thief: The Dark Project Remastered","Aeterna Lucis","Fall Up","Gothic 3 Classic","Barbie Rewind","Tales of Eternia Remastered","Toy Story 3 Complete Edition"],"Clásicos":["Grand Theft Auto V","Red Dead Redemption 2","God of War","Minecraft","Gran Turismo 7","Mortal Kombat 11"]},
+"Xbox 360":{"Fútbol":["FIFA 13","PES 13","PES 18"],"Disparos":["Call of Duty: Black Ops 2","Halo 3","Gears of War 3","Left 4 Dead 2"],"Acción y aventura":["Grand Theft Auto V","Red Dead Redemption"],"Más":["Minecraft","Forza Horizon"]},
+"Online":{"PS4 (los pagos piden PS Plus)":["Grand Theft Auto V","EA Sports FC 27","Minecraft","Red Dead Redemption 2"],"PS4 gratis":["Fortnite","Rocket League","Apex Legends","eFootball 2027"],"PS3 y Xbox 360 (según el juego y el servidor)":["Call of Duty: Black Ops 2","Minecraft"]},
+"Gratis":{"En PS4":["Fortnite","Rocket League","eFootball 2027","Apex Legends","Brawlhalla"]}
+};
+const t=document.querySelector('.tabs'),u=document.getElementById('juegos');
+function ver(c){u.innerHTML=Object.entries(J[c]).map(([g,l])=>'<h3>'+g+'</h3><ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');[...t.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===c))}
+Object.keys(J).forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>ver(c);t.append(b)});
+ver("PS3");
+const nav=document.querySelector('nav'),mb=document.getElementById('mb');
+const menu=o=>{nav.hidden=!o;mb.setAttribute('aria-expanded',o)};
+mb.onclick=()=>menu(nav.hidden);
+function ir(){let id=location.hash.slice(1);if(!document.getElementById('v-'+id))id='inicio';
+document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=='v-'+id);
+nav.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+menu(false);scrollTo(0,0)}
+addEventListener('hashchange',ir);nav.onclick=()=>menu(false);ir();
+const f=document.getElementById('f'),q=document.getElementById('q'),log=document.getElementById('log');
+const R=[
+[/regla|prohib|se puede|insult|spam/,'Reglas: respeto, sin insultos pesados ni discriminación, sin spam, cada tema en su canal, nada de +18, gore ni estafas, no publiques datos de otros, sin trampas ni venta de cuentas, y publicidad solo con permiso del staff.'],
+[/partida|compañer|con quien|busc/,'Para armar partida escribí .buscojugar juego | consola | modo. Para sumarte a un aviso, respondé «yo juego».'],
+[/psn|gamertag|usuario/,'Tu PSN se guarda con /psn add y tu gamertag con .xbox TuGamertag.'],
+[/entr|unir|invit|link|discord/,'Entrá con esta invitación: https://discord.gg/zg3ccYNuu'],
+[/juego|juegan|jugamos|consola|ps3|ps4|xbox/,'Jugamos en PS3, PS4 y Xbox 360. Mirá la lista en la sección Juegos del menú.'],
+[/pirat|descarg/,'En el server no se comparten ni se piden juegos pirateados.'],
+[/que (es|hay)|server|servidor|comunidad|canal/,'Comunidad SONY es un Discord de jugadores, con chat de texto, canales de voz, niveles, trivia, ahorcado y economía virtual.'],
+[/hola|buenas/,'¡Hola! Preguntame por las reglas, los juegos, cómo entrar o cómo armar partida.']];
+const hist=[];let ocupado=false;
+function burbuja(t){const p=document.createElement('p');p.textContent=t;log.append(p);return p}
+f.onsubmit=async e=>{e.preventDefault();const t=q.value.trim();if(!t||ocupado)return;ocupado=true;q.value='';
+burbuja('Vos: '+t);const s=burbuja('Leonardo está pensando…');
+try{const res=await fetch('https://leonardo-v35.onrender.com/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t,history:hist.slice(-8)}),signal:AbortSignal.timeout(40000)});
+const d=await res.json();if(!res.ok||!d.reply)throw 0;s.textContent='Leonardo: '+d.reply;hist.push({role:'user',content:t},{role:'assistant',content:d.reply})}
+catch(err){const n=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const r=R.find(x=>new RegExp(x[0].source.replace(/ñ/g,'n')).test(n));
+s.textContent='Respuesta automática: '+(r?r[1]:'No pude responder. Preguntá en el Discord.')}
+finally{ocupado=false}};
+</script>
+</body>
+</html>
